@@ -13,13 +13,13 @@ const socials = [
 ];
 
 const iconBtn =
-    'flex h-9 w-9 items-center justify-center rounded-lg border border-line-2 text-muted transition-colors hover:bg-raised hover:text-ink';
+    'flex h-11 w-11 items-center justify-center rounded-lg border border-line-2 text-muted transition-colors hover:bg-raised hover:text-ink md:h-9 md:w-9';
 
 const Footer: React.FC = () => (
     <footer className="border-t border-line">
         <div className="container-site flex flex-col gap-8 py-12 md:flex-row md:items-start md:justify-between">
             <div>
-                <a href="#top" className="font-mono text-[14px] font-medium text-ink">
+                <a href="#top" className="inline-flex min-h-6 items-center font-mono text-[14px] font-medium text-ink">
                     dpeluola<span className="text-accent">.</span>com
                 </a>
                 <p className="mt-3 max-w-xs text-[14px] leading-relaxed text-muted">Online stores and web apps for businesses, plus open-source tools for crypto.</p>

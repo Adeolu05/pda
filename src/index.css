@@ -140,6 +140,14 @@
     }
 }
 
+/* 44px touch targets on phones and touch screens (WCAG 2.5.5, 24px floor is 2.5.8) */
+@media (pointer: coarse), (max-width: 839px) {
+    .btn-primary,
+    .btn-secondary {
+        min-height: 44px;
+    }
+}
+
 /* Soft grain, kept under 6% and off for reduced motion and data saver */
 .grain::after {
     content: '';

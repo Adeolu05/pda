@@ -110,7 +110,7 @@ const Contact: React.FC = () => {
                                 <ExternalLink
                                     href={href}
                                     aria-label={label}
-                                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-line-2 text-muted transition-colors hover:bg-raised hover:text-ink"
+                                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-line-2 text-muted transition-colors hover:bg-raised hover:text-ink md:h-10 md:w-10"
                                 >
                                     <Icon className="h-4 w-4" />
                                 </ExternalLink>

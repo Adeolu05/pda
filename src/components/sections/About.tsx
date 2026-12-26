@@ -64,7 +64,7 @@ const About: React.FC = () => (
                             </li>
                         ))}
                     </ul>
-                    <ExternalLink href={WRITING.profile} className="mt-3 inline-flex items-center gap-1 text-[14px] text-muted hover:text-ink">
+                    <ExternalLink href={WRITING.profile} className="mt-3 inline-flex min-h-6 items-center gap-1 text-[14px] text-muted hover:text-ink">
                         All posts on DEV <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                     </ExternalLink>
                 </div>

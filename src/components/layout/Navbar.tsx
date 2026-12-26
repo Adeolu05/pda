@@ -108,7 +108,7 @@ const Navbar: React.FC = () => {
                 Skip to content
             </a>
             <nav aria-label="Main" className="container-site flex h-16 items-center justify-between">
-                <a href="#top" onClick={close} className="font-mono text-[14px] font-medium text-ink" aria-label="dpeluola.com, back to top">
+                <a href="#top" onClick={close} className="inline-flex min-h-11 items-center font-mono text-[14px] font-medium text-ink" aria-label="dpeluola.com, back to top">
                     dpeluola<span className="text-accent">.</span>com
                 </a>
 
@@ -144,7 +144,7 @@ const Navbar: React.FC = () => {
                     <button
                         ref={buttonRef}
                         type="button"
-                        className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border text-ink transition-colors md:hidden ${
+                        className={`inline-flex h-11 w-11 items-center justify-center rounded-lg border text-ink transition-colors md:hidden ${
                             open ? 'border-line-input bg-raised' : 'border-line-2 hover:bg-raised'
                         }`}
                         aria-expanded={open}
@@ -235,7 +235,7 @@ const Navbar: React.FC = () => {
                                                 <ExternalLink
                                                     href={href}
                                                     aria-label={label}
-                                                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-line-2 text-muted transition-colors hover:bg-raised hover:text-ink"
+                                                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-line-2 text-muted transition-colors hover:bg-raised hover:text-ink"
                                                 >
                                                     <Icon className="h-4 w-4" />
                                                 </ExternalLink>

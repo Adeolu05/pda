@@ -20,7 +20,7 @@ const Reviews: React.FC = () => (
                     <p>Unedited excerpts from my Google Business Profile.</p>
                     <ExternalLink
                         href={GOOGLE_REVIEWS.url}
-                        className="mt-4 inline-flex items-center gap-3 rounded-lg border border-line-2 bg-surface px-3 py-2 text-[14px] text-ink hover:bg-raised"
+                        className="mt-4 inline-flex min-h-11 items-center gap-3 rounded-lg border border-line-2 bg-surface px-3 py-2 text-[14px] text-ink hover:bg-raised"
                     >
                         <Stars />
                         <span>

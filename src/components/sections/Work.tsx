@@ -133,7 +133,7 @@ const FeaturedCard: React.FC<{ project: FeaturedProject; delay: number }> = ({
         <div className="mt-auto pt-6">
           <ExternalLink
             href={project.link}
-            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-ink hover:text-accent"
+            className="inline-flex min-h-6 items-center gap-1.5 text-[14px] font-medium text-ink hover:text-accent"
           >
             Visit live site <ArrowUpRight className="h-4 w-4" aria-hidden />
           </ExternalLink>
@@ -376,7 +376,7 @@ const Work: React.FC = () => {
                         aria-hidden
                       />
                     </span>
-                    <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-[0.1em] text-faint">
+                    <span className="mt-0.5 block truncate font-mono text-[11px] uppercase tracking-[0.1em] text-faint">
                       {b.kind}
                     </span>
                     <span className="sr-only"> (opens in a new tab)</span>

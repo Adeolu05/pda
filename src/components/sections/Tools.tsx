@@ -63,11 +63,11 @@ const ToolCard: React.FC<{ tool: Tool }> = ({ tool }) => (
                 )}
             </div>
             <div className="mt-5 flex items-center gap-4 border-t border-line pt-4 text-[13.5px]">
-                <ExternalLink href={tool.live} className="inline-flex items-center gap-1 font-medium text-ink hover:text-accent">
+                <ExternalLink href={tool.live} className="inline-flex min-h-6 items-center gap-1 font-medium text-ink hover:text-accent">
                     Open <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                     <span className="sr-only">{tool.name} (opens in a new tab)</span>
                 </ExternalLink>
-                <ExternalLink href={tool.repo} className="inline-flex items-center gap-1.5 text-muted hover:text-ink">
+                <ExternalLink href={tool.repo} className="inline-flex min-h-6 items-center gap-1.5 text-muted hover:text-ink">
                     <Github className="h-3.5 w-3.5" aria-hidden /> Source
                     <span className="sr-only">code for {tool.name} (opens in a new tab)</span>
                 </ExternalLink>

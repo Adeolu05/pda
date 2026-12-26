@@ -35,7 +35,7 @@ const Hero: React.FC = () => {
     {
       Icon: Star,
       text: (
-        <a href="#reviews" className="hover:text-ink">
+        <a href="#reviews" className="-my-0.5 inline-block py-0.5 hover:text-ink">
           <span className="text-ink">{GOOGLE_REVIEWS.rating}</span> from{" "}
           {GOOGLE_REVIEWS.count} Google reviews
         </a>
@@ -72,7 +72,7 @@ const Hero: React.FC = () => {
             Available for new projects
           </p>
 
-          <h1 id="hero-title" className="hero-rise [animation-delay:50ms] mt-7 max-w-[16ch] bg-gradient-to-b from-white to-white/65 bg-clip-text text-[clamp(2.4rem,6vw,4.25rem)] font-medium leading-[1.05] tracking-[-0.035em] text-transparent lg:text-[clamp(2.75rem,4.3vw,4.5rem)]"
+          <h1 id="hero-title" className="hero-rise [animation-delay:50ms] mt-7 max-w-[16ch] text-balance bg-gradient-to-b from-white to-white/65 bg-clip-text text-[clamp(2.4rem,6vw,4.25rem)] font-medium leading-[1.05] tracking-[-0.035em] text-transparent lg:text-[clamp(2.75rem,4.3vw,4.5rem)]"
           >
             I build online stores and web apps that sell.
           </h1>
