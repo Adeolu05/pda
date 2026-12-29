@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import {
   FEATURED,
@@ -193,7 +194,7 @@ const LeadCaseStudy: React.FC<{ project: FeaturedProject }> = ({ project }) => {
             <div
               role="tablist"
               aria-label={`${project.title} screens`}
-              className="grid grid-cols-4 gap-2 border-t border-line p-3"
+              className="grid grid-cols-2 gap-2 min-[380px]:grid-cols-4 border-t border-line p-3"
             >
               {screens.map((sc, i) => {
                 const on = i === active;
@@ -213,7 +214,7 @@ const LeadCaseStudy: React.FC<{ project: FeaturedProject }> = ({ project }) => {
                     onKeyDown={(e) => onKey(e, i)}
                     className={`group rounded-lg border p-1.5 text-left transition-colors ${
                       on
-                        ? "border-accent/60 bg-raised"
+                        ? "border-accent bg-raised"
                         : "border-line hover:border-line-2 hover:bg-raised/60"
                     }`}
                   >
@@ -227,7 +228,7 @@ const LeadCaseStudy: React.FC<{ project: FeaturedProject }> = ({ project }) => {
                       className={`block aspect-[16/10] w-full rounded-md object-cover object-top transition-opacity ${on ? "" : "opacity-70 group-hover:opacity-100"}`}
                     />
                     <span
-                      className={`mt-1.5 block truncate text-[11px] sm:px-0.5 sm:text-[12px] ${on ? "text-ink" : "text-muted"}`}
+                      className={`mt-1.5 block text-[11px] sm:px-0.5 sm:text-[12px] ${on ? "text-ink" : "text-muted"}`}
                     >
                       {sc.label}
                     </span>
@@ -318,6 +319,16 @@ const INITIAL = 6;
 const Work: React.FC = () => {
   const [showAll, setShowAll] = useState(false);
   const builds = showAll ? MORE_BUILDS : MORE_BUILDS.slice(0, INITIAL);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  /** Collapsing removes cards above the button, so hold the button still on screen. */
+  const toggle = () => {
+    const before = toggleRef.current?.getBoundingClientRect().top ?? 0;
+    flushSync(() => setShowAll((v) => !v));
+    if (!showAll) return;
+    const after = toggleRef.current?.getBoundingClientRect().top ?? 0;
+    window.scrollBy({ top: after - before, behavior: "instant" });
+  };
 
   return (
     <section
@@ -366,17 +377,17 @@ const Work: React.FC = () => {
                     height={72}
                     loading="lazy"
                     decoding="async"
-                    className="h-[56px] w-[88px] shrink-0 rounded-md min-[380px]:h-[72px] min-[380px]:w-[112px] border border-line object-cover object-top"
+                    className="h-[56px] w-[88px] shrink-0 rounded-md min-[380px]:h-[72px] min-[380px]:w-[112px] sm:h-[56px] sm:w-[88px] md:h-[72px] md:w-[112px] lg:h-[56px] lg:w-[88px] xl:h-[72px] xl:w-[112px] border border-line object-cover object-top"
                   />
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-1 text-[15px] font-medium text-ink">
-                      <span className="truncate">{b.title}</span>
+                      <span className="min-w-0 leading-snug">{b.title}</span>
                       <ArrowUpRight
                         className="h-3.5 w-3.5 shrink-0 text-faint transition-colors group-hover:text-accent"
                         aria-hidden
                       />
                     </span>
-                    <span className="mt-0.5 block truncate font-mono text-[11px] uppercase tracking-[0.1em] text-faint">
+                    <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-[0.1em] text-faint">
                       {b.kind}
                     </span>
                     <span className="sr-only"> (opens in a new tab)</span>
@@ -388,10 +399,11 @@ const Work: React.FC = () => {
           {MORE_BUILDS.length > INITIAL && (
             <div className="mt-8 flex justify-center">
               <button
+                ref={toggleRef}
                 type="button"
                 className="btn-secondary"
                 aria-expanded={showAll}
-                onClick={() => setShowAll((v) => !v)}
+                onClick={toggle}
               >
                 {showAll ? "Show fewer" : `Show all ${MORE_BUILDS.length}`}
                 <ChevronDown

@@ -68,12 +68,14 @@ const Navbar: React.FC = () => {
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    // While the menu is open: lock page scroll, close on Esc or when the screen grows to desktop size.
+    // While the menu is open: lock page scroll, keep focus out of the page behind it, close on Esc or when the screen grows to desktop size.
     useEffect(() => {
         if (!open) return;
         const html = document.documentElement;
         const prev = html.style.overflow;
         html.style.overflow = 'hidden';
+        const behind = document.querySelectorAll('#main, footer');
+        behind.forEach((el) => el.setAttribute('inert', ''));
         const onKey = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {
                 setOpen(false);
@@ -87,6 +89,7 @@ const Navbar: React.FC = () => {
         const t = window.setTimeout(() => firstLinkRef.current?.focus({ preventScroll: true }), 50);
         return () => {
             html.style.overflow = prev;
+            behind.forEach((el) => el.removeAttribute('inert'));
             window.removeEventListener('keydown', onKey);
             mq.removeEventListener('change', onMq);
             window.clearTimeout(t);

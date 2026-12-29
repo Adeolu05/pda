@@ -4,16 +4,17 @@ export default {
     theme: {
         extend: {
             colors: {
-                bg: 'var(--bg)',
+                // Channels, so opacity classes such as bg-bg/85 work
+                bg: 'rgb(var(--bg) / <alpha-value>)',
                 surface: 'var(--surface)',
-                raised: 'var(--raised)',
+                raised: 'rgb(var(--raised) / <alpha-value>)',
                 ink: 'var(--ink)',
                 muted: 'var(--muted)',
                 faint: 'var(--faint)',
                 line: 'var(--line)',
                 'line-2': 'var(--line-2)',
                 'line-input': 'var(--line-input)',
-                accent: 'var(--accent)',
+                accent: 'rgb(var(--accent) / <alpha-value>)',
                 focus: 'var(--focus)',
                 success: 'var(--success)',
                 warn: 'var(--warn)',

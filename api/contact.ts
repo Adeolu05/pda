@@ -12,7 +12,7 @@
 const MAX = { name: 120, email: 200, projectType: 80, budget: 80, message: 5000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-type Payload = Record<keyof typeof MAX, string> & { company?: string };
+type Payload = Record<keyof typeof MAX, string> & { trap?: string; company?: string };
 
 const json = (status: number, body: object) =>
     new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -61,8 +61,10 @@ export async function POST(request: Request): Promise<Response> {
         return json(400, { error: 'Invalid JSON' });
     }
 
-    // Honeypot: real visitors never see or fill this field
-    if (data.company) return json(200, { ok: true });
+    // Honeypot: people never see this field, but browser autofill can fill it. Flag the brief, never drop it.
+    // `company` is the field's old name, still sent by pages opened before this change.
+    const trapped = [data.trap, data.company].find((v) => typeof v === 'string' && v.trim());
+    const trap = trapped ? oneLine(trapped).slice(0, 120) : '';
 
     const fields = {} as Record<keyof typeof MAX, string>;
     for (const key of Object.keys(MAX) as (keyof typeof MAX)[]) {
@@ -82,7 +84,7 @@ export async function POST(request: Request): Promise<Response> {
             from: process.env.CONTACT_FROM_EMAIL || 'Portfolio <onboarding@resend.dev>',
             to: [process.env.CONTACT_TO_EMAIL || 'hello@dpeluola.com'],
             reply_to: fields.email,
-            subject: `Project inquiry: ${fields.projectType || 'General'} from ${fields.name}`,
+            subject: `${trap ? '[Possible spam] ' : ''}Project inquiry: ${fields.projectType || 'General'} from ${fields.name}`,
             text: [
                 `Name: ${fields.name}`,
                 `Email: ${fields.email}`,
@@ -92,6 +94,7 @@ export async function POST(request: Request): Promise<Response> {
                 fields.message,
                 '',
                 'Sent from the dpeluola.com contact form',
+                ...(trap ? [`Possible spam: the hidden field was filled with "${trap}". Autofill can also do this, so check before deleting.`] : []),
             ].join('\n'),
         }),
     });

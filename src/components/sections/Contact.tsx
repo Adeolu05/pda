@@ -22,7 +22,7 @@ const Label: React.FC<{ htmlFor: string; children: React.ReactNode }> = ({ htmlF
 
 const Contact: React.FC = () => {
     const [form, setForm] = useState({ name: '', email: '', projectType: PROJECT_TYPES[0], budget: BUDGET_UNSURE, message: '' });
-    const [company, setCompany] = useState(''); // honeypot, hidden from people
+    const [trap, setTrap] = useState(''); // honeypot, hidden from people
     const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'fallback'>('idle');
 
     const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
@@ -43,7 +43,7 @@ const Contact: React.FC = () => {
             const res = await fetch('/api/contact', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ ...form, company }),
+                body: JSON.stringify({ ...form, trap }),
             });
             if (!res.ok) throw new Error(String(res.status));
             setStatus('sent');
@@ -173,10 +173,20 @@ const Contact: React.FC = () => {
                                     onChange={set('message')}
                                 />
                             </div>
-                            {/* Honeypot: visually hidden and skipped by keyboard and screen readers */}
+                            {/* Honeypot: hidden from people. Named so browsers and password managers have nothing to autofill; if one does, the API flags the brief instead of dropping it. */}
                             <div className="absolute -left-[9999px]" aria-hidden="true">
-                                <label htmlFor="c-company">Company</label>
-                                <input id="c-company" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
+                                <label htmlFor="c-trap">Leave this empty</label>
+                                <input
+                                    id="c-trap"
+                                    tabIndex={-1}
+                                    autoComplete="off"
+                                    data-1p-ignore
+                                    data-bwignore
+                                    data-lpignore="true"
+                                    data-form-type="other"
+                                    value={trap}
+                                    onChange={(e) => setTrap(e.target.value)}
+                                />
                             </div>
                         </div>
 
@@ -195,7 +205,9 @@ const Contact: React.FC = () => {
                                 </span>
                             )}
                             {status === 'fallback' && (
-                                <span className="text-muted">Your email app should open with the brief filled in. If not, email {CONTACT_INFO.email}.</span>
+                                <span className="text-ink">
+                                    Your brief wasn&apos;t sent. Your email app should open with it filled in. If it doesn&apos;t, email {CONTACT_INFO.email}.
+                                </span>
                             )}
                         </p>
                     </form>
